@@ -1,0 +1,16 @@
+All Rights Reserved
+
+Copyright (c) 2026 hiisukurihuz
+
+All architecture documents, curated source modules, unit tests, and evaluation
+reports in this repository are published strictly for technical exchange,
+code review, and recruitment / interview evaluation purposes.
+
+Without explicit prior written permission from the author, you may NOT:
+1. Use, copy, modify, or deploy any portion of this repository for commercial
+   purposes or external production services;
+2. Redistribute, repackage, or claim authorship over the included source code,
+   prompts, or evaluation pipelines.
+
+Full production orchestration, deployment scripts, private datasets, and API
+configurations are maintained in separate private repositories.
