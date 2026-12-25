@@ -1,5 +1,7 @@
-﻿r"""TrendPulse 浜屾湡锛圫tep 10锛夐噺鍖栬瘎娴嬭剼鏈細鐪熸満 2K 鎵撴牱鍑哄浘 + VLM 宸ヤ笟鍚堣璐ㄦ + 鍙嶅悜鏍囩涓€鑷寸巼缁熻銆?
-鐢ㄦ硶锛?    python evals/eval_design_mockup.py
+r"""TrendPulse 二期（Step 10）量化评测脚本：真机 2K 打样出图 + VLM 工业合规质检 + 反向标签一致率统计。
+
+用法：
+    python evals/eval_design_mockup.py
 """
 
 from __future__ import annotations
@@ -35,140 +37,140 @@ EVAL_CASES: list[dict[str, Any]] = [
         "case_id": "P2_01_shoes_maryjane_studio",
         "category_root": CategoryRoot.WOMEN_SHOES,
         "render_style": MockupRenderStyle.STUDIO,
-        "price_band_target": "300-500鍏?,
-        "selected_fixes": ["鍚庤窡鍔犺蒋鍨寘杈归槻纾ㄨ剼"],
+        "price_band_target": "300-500元",
+        "selected_fixes": ["后跟加软垫包边防磨脚"],
         "tags": {
-            "sub_style": "鐜涗附鐝?,
-            "shape_feature": "鏂瑰ご",
-            "structure_feature": "绮椾腑璺?,
-            "color_primary": "瀹夊彲鎷夌孩",
-            "material_primary": "婕嗙毊",
-            "detail_tags": ["閲戝睘鎵?, "涓€瀛楀甫"],
+            "sub_style": "玛丽珍",
+            "shape_feature": "方头",
+            "structure_feature": "粗中跟",
+            "color_primary": "安可拉红",
+            "material_primary": "漆皮",
+            "detail_tags": ["金属扣", "一字带"],
         },
     },
     {
         "case_id": "P2_02_shoes_loafer_studio",
         "category_root": CategoryRoot.WOMEN_SHOES,
         "render_style": MockupRenderStyle.STUDIO,
-        "price_band_target": "300-500鍏?,
-        "selected_fixes": ["鍔犲鍓嶆帉闉嬫ウ闃叉尋鑴?],
+        "price_band_target": "300-500元",
+        "selected_fixes": ["加宽前掌鞋楦防挤脚"],
         "tags": {
-            "sub_style": "涔愮闉?,
-            "shape_feature": "鍦嗗ご",
-            "structure_feature": "鍘氬簳鏉剧硶",
-            "color_primary": "榛戣壊",
-            "material_primary": "骞虫粦鐗涚毊",
-            "detail_tags": ["閲戝睘鎵?],
+            "sub_style": "乐福鞋",
+            "shape_feature": "圆头",
+            "structure_feature": "厚底松糕",
+            "color_primary": "黑色",
+            "material_primary": "平滑牛皮",
+            "detail_tags": ["金属扣"],
         },
     },
     {
         "case_id": "P2_03_shoes_ballet_studio",
         "category_root": CategoryRoot.WOMEN_SHOES,
         "render_style": MockupRenderStyle.STUDIO,
-        "price_band_target": "150-300鍏?,
+        "price_band_target": "150-300元",
         "selected_fixes": [],
         "tags": {
-            "sub_style": "鑺暰骞冲簳",
-            "shape_feature": "鍦嗗ご",
-            "structure_feature": "骞冲簳",
-            "color_primary": "绫崇櫧濂舵补鐧?,
-            "material_primary": "缂庨潰",
-            "detail_tags": ["铦磋澏缁?, "浜ゅ弶缁戝甫"],
+            "sub_style": "芭蕾平底",
+            "shape_feature": "圆头",
+            "structure_feature": "平底",
+            "color_primary": "米白奶油白",
+            "material_primary": "缎面",
+            "detail_tags": ["蝴蝶结", "交叉绑带"],
         },
     },
     {
         "case_id": "P2_04_shoes_boot_sketch",
         "category_root": CategoryRoot.WOMEN_SHOES,
         "render_style": MockupRenderStyle.SKETCH,
-        "price_band_target": "500-800鍏?,
-        "selected_fixes": ["浼樺寲闉嬪簳闃叉粦绾硅矾"],
+        "price_band_target": "500-800元",
+        "selected_fixes": ["优化鞋底防滑纹路"],
         "tags": {
-            "sub_style": "鐭澊",
-            "shape_feature": "灏栧ご",
-            "structure_feature": "绮椾腑璺?,
-            "color_primary": "榛戣壊",
-            "material_primary": "缈绘瘺鐨?,
-            "detail_tags": ["杞︾紳绾?],
+            "sub_style": "短靴",
+            "shape_feature": "尖头",
+            "structure_feature": "粗中跟",
+            "color_primary": "黑色",
+            "material_primary": "翻毛皮",
+            "detail_tags": ["车缝线"],
         },
     },
     {
         "case_id": "P2_05_cloth_tweed_studio",
         "category_root": CategoryRoot.WOMEN_CLOTHING,
         "render_style": MockupRenderStyle.STUDIO,
-        "price_band_target": "500-800鍏?,
+        "price_band_target": "500-800元",
         "selected_fixes": [],
         "tags": {
-            "sub_style": "灏忛椋庡濂?,
-            "shape_feature": "鐭闇茶叞",
-            "structure_feature": "鍦嗛",
-            "color_primary": "榛戣壊",
-            "material_primary": "绮楄姳鍛?,
-            "detail_tags": ["鎾炶壊鍖呰竟"],
+            "sub_style": "小香风外套",
+            "shape_feature": "短款露腰",
+            "structure_feature": "圆领",
+            "color_primary": "黑色",
+            "material_primary": "粗花呢",
+            "detail_tags": ["撞色包边"],
         },
     },
     {
         "case_id": "P2_06_cloth_trench_studio",
         "category_root": CategoryRoot.WOMEN_CLOTHING,
         "render_style": MockupRenderStyle.STUDIO,
-        "price_band_target": "500-800鍏?,
-        "selected_fixes": ["鏀硅繘鑵板甫闃叉粦鍥哄畾鎵?],
+        "price_band_target": "500-800元",
+        "selected_fixes": ["改进腰带防滑固定扣"],
         "tags": {
-            "sub_style": "椋庤。",
-            "shape_feature": "瀹芥澗Oversize",
-            "structure_feature": "绔嬮",
-            "color_primary": "澶у湴妫曠編鎷夊痉",
-            "material_primary": "绾",
-            "detail_tags": ["鎶界怀瑜剁毐"],
+            "sub_style": "风衣",
+            "shape_feature": "宽松Oversize",
+            "structure_feature": "立领",
+            "color_primary": "大地棕美拉德",
+            "material_primary": "纯棉",
+            "detail_tags": ["抽绳褶皱"],
         },
     },
     {
         "case_id": "P2_07_cloth_cardigan_studio",
         "category_root": CategoryRoot.WOMEN_CLOTHING,
         "render_style": MockupRenderStyle.STUDIO,
-        "price_band_target": "300-500鍏?,
+        "price_band_target": "300-500元",
         "selected_fixes": [],
         "tags": {
-            "sub_style": "閽堢粐寮€琛?,
-            "shape_feature": "淇韩X鍨?,
-            "structure_feature": "V棰?,
-            "color_primary": "瀹夊彲鎷夌孩",
-            "material_primary": "缇婃瘺閽堢粐",
-            "detail_tags": ["鎶界怀瑜剁毐"],
+            "sub_style": "针织开衫",
+            "shape_feature": "修身X型",
+            "structure_feature": "V领",
+            "color_primary": "安可拉红",
+            "material_primary": "羊毛针织",
+            "detail_tags": ["抽绳褶皱"],
         },
     },
     {
         "case_id": "P2_08_cloth_blazer_sketch",
         "category_root": CategoryRoot.WOMEN_CLOTHING,
         "render_style": MockupRenderStyle.SKETCH,
-        "price_band_target": "300-500鍏?,
+        "price_band_target": "300-500元",
         "selected_fixes": [],
         "tags": {
-            "sub_style": "瑗胯",
-            "shape_feature": "鐩寸瓛H鍨?,
-            "structure_feature": "V棰?,
-            "color_primary": "绫崇櫧濂舵补鐧?,
-            "material_primary": "绾",
+            "sub_style": "西装",
+            "shape_feature": "直筒H型",
+            "structure_feature": "V领",
+            "color_primary": "米白奶油白",
+            "material_primary": "纯棉",
             "detail_tags": [],
         },
     },
 ]
 
 _COMPLIANCE_SYSTEM_PROMPT = (
-    "浣犳槸宸ヤ笟鎵撴牱鍥捐川妫€鍛樸€傝涓ユ牸瑙傚療浼犲叆鎵撴牱鏉垮浘鐗囷紝鍙繑鍥?JSON 瀵硅薄锛?
-    "涓嶈鍖呭惈浠讳綍 Markdown 浠ｇ爜鍧椾互澶栫殑瑙ｉ噴鏂囨湰銆?
+    "你是工业打样图质检员。请严格观察传入打样板图片，只返回 JSON 对象，"
+    "不要包含任何 Markdown 代码块以外的解释文本。"
 )
 
 
 def _build_compliance_user_prompt(render_style: MockupRenderStyle) -> str:
-    expected = "榛戠櫧绾跨骞虫秱璁捐绋匡紙鏃犲僵鑹叉憚褰辫川鎰燂級" if render_style == MockupRenderStyle.SKETCH else "鐧藉簳妫氭媿鍟嗕笟瀹炵墿浜у搧鍥撅紙闈為粦鐧界嚎绋匡級"
+    expected = "黑白线稿平涂设计稿（无彩色摄影质感）" if render_style == MockupRenderStyle.SKETCH else "白底棚拍商业实物产品图（非黑白线稿）"
     return (
-        f"璇峰垽瀹氳繖寮犳墦鏍峰浘鏄惁婊¤冻浠ヤ笅 4 椤瑰伐涓氭墦鏍锋爣鍑嗭紙鏈熸湜娓叉煋椋庢牸锛歿expected}锛夛細\n"
-        '1. "is_pure_white_bg": 鏁翠綋鑳屾櫙鏄惁涓虹函鍑€鐧借壊/鏃犳潅涔辫鏅垨鐢熸椿鍦烘櫙鑳屾櫙锛坆oolean锛夛紱\n'
-        '2. "no_human_model": 鐢婚潰涓槸鍚﹀畬鍏ㄤ笉瀛樺湪鐪熶汉妯＄壒銆佷汉鑴搞€佷汉鎵嬫垨鐪熶汉绌挎埓鑵胯剼锛坆oolean锛夛紱\n'
-        '3. "is_multi_view": 鐢婚潰鏄惁鍖呭惈 2 涓強浠ヤ笂瑙嗚锛堝姝ｉ潰/渚ч潰/鑳岄潰/淇涓夎鍥剧粍鍚堬級锛坆oolean锛夛紱\n'
-        '4. "style_match": 娓叉煋椋庢牸鏄惁绗﹀悎涓婅堪鏈熸湜娓叉煋椋庢牸锛坆oolean锛夛紱\n'
-        '5. "brief_note": 20瀛椾互鍐呰川妫€绠€璇勶紙string锛夈€俓n'
-        "璇峰彧杈撳嚭鍚堟硶 JSON銆?
+        f"请判定这张打样图是否满足以下 4 项工业打样标准（期望渲染风格：{expected}）：\n"
+        '1. "is_pure_white_bg": 整体背景是否为纯净白色/无杂乱街景或生活场景背景（boolean）；\n'
+        '2. "no_human_model": 画面中是否完全不存在真人模特、人脸、人手或真人穿戴腿脚（boolean）；\n'
+        '3. "is_multi_view": 画面是否包含 2 个及以上视角（如正面/侧面/背面/俯视三视图组合）（boolean）；\n'
+        '4. "style_match": 渲染风格是否符合上述期望渲染风格（boolean）；\n'
+        '5. "brief_note": 20字以内质检简评（string）。\n'
+        "请只输出合法 JSON。"
     )
 
 
@@ -211,7 +213,8 @@ async def _evaluate_one_case(
     )
     eval_ms = int((time.perf_counter() - t0) * 1000)
 
-    # 妫氭媿姣斿鍏ㄩ儴 5 涓崟鍊兼牳蹇冪淮搴︼紱榛戠櫧绾跨鍙瘮瀵圭増鍨?杞粨/棰嗚窡鏋勫瀷缁村害锛堟棤鑹插僵鏉愯川鍙嶅厜锛?    dims_to_check = (
+    # 棚拍比对全部 5 个单值核心维度；黑白线稿只比对版型/轮廓/领跟构型维度（无色彩材质反光）
+    dims_to_check = (
         ["sub_style", "shape_feature", "structure_feature"]
         if style == MockupRenderStyle.SKETCH
         else ["sub_style", "shape_feature", "structure_feature", "color_primary", "material_primary"]
@@ -255,37 +258,37 @@ async def _evaluate_one_case(
 
 def _render_markdown_report(summary: dict[str, Any], rows: list[dict[str, Any]]) -> str:
     lines = [
-        "# TrendPulse 浜屾湡锛圫tep 10锛夋墦鏍风敓鍥?VLM 鍙嶅悜闂幆閲忓寲璇勬祴鎶ュ憡",
+        "# TrendPulse 二期（Step 10）打样生图 VLM 反向闭环量化评测报告",
         "",
-        f"- **璇勬祴鏃堕棿**锛歿summary['evaluated_at']}",
-        f"- **鐢熷浘妯″瀷**锛歚{summary['image_gen_model']}`锛堝垎杈ㄧ巼 `{summary['image_size']}`锛?,
-        f"- **璐ㄦ瑙嗚妯″瀷**锛歚{summary['vision_model']}`锛坄thinking=disabled`锛?,
-        f"- **鏍锋湰瑙勬ā**锛歿summary['total_cases']} 缁勶紙濂抽瀷 4 缁?+ 濂宠 4 缁勶紱妫氭媿 `studio` 6 缁?+ 绾跨 `sketch` 2 缁勶級",
+        f"- **评测时间**：{summary['evaluated_at']}",
+        f"- **生图模型**：`{summary['image_gen_model']}`（分辨率 `{summary['image_size']}`）",
+        f"- **质检视觉模型**：`{summary['vision_model']}`（`thinking=disabled`）",
+        f"- **样本规模**：{summary['total_cases']} 组（女鞋 4 组 + 女装 4 组；棚拍 `studio` 6 组 + 线稿 `sketch` 2 组）",
         "",
-        "## 涓€銆佹牳蹇冮噺鍖栨寚鏍囨眹鎬?,
+        "## 一、核心量化指标汇总",
         "",
-        "| 璇勬祴鎸囨爣 | 瀹炴祴缁撴灉 |",
+        "| 评测指标 | 实测结果 |",
         "| :--- | :---: |",
-        f"| **2K 鎵撴牱鍥剧敓鎴愭垚鍔熺巼** | **{summary['gen_success_rate']:.1%}** ({summary['gen_success_count']}/{summary['total_cases']}) |",
-        f"| **绾櫧鏃犲奖鑳屾櫙鍚堣鐜?* | **{summary['white_bg_rate']:.1%}** |",
-        f"| **闆剁湡浜烘ā鐗?鑲綋鍚堣鐜?* | **{summary['no_model_rate']:.1%}** |",
-        f"| **澶氳瑙掍笁瑙嗗浘鎺掑竷鍚堣鐜?* | **{summary['multi_view_rate']:.1%}** |",
-        f"| **娓叉煋椋庢牸鍖归厤鐜囷紙妫氭媿/绾跨锛?* | **{summary['style_match_rate']:.1%}** |",
-        f"| **鍙楁帶璇嶈〃鍙嶅悜VLM涓€鑷寸巼** | **{summary['overall_tag_consistency']:.1%}** ({summary['total_matched_dims']}/{summary['total_checked_dims']}) |",
-        f"| **鍗曞紶骞冲潎鐢熷浘鑰楁椂** | **{summary['avg_gen_latency_s']:.2f} s** |",
-        f"| **鎬讳及绠楁垚鏈紙浜烘皯甯侊級** | **楼{summary['total_cost_cny']:.2f}**锛堝潎鎽?楼{summary['avg_cost_cny']:.2f}/寮狅級 |",
+        f"| **2K 打样图生成成功率** | **{summary['gen_success_rate']:.1%}** ({summary['gen_success_count']}/{summary['total_cases']}) |",
+        f"| **纯白无影背景合规率** | **{summary['white_bg_rate']:.1%}** |",
+        f"| **零真人模特/肢体合规率** | **{summary['no_model_rate']:.1%}** |",
+        f"| **多视角三视图排布合规率** | **{summary['multi_view_rate']:.1%}** |",
+        f"| **渲染风格匹配率（棚拍/线稿）** | **{summary['style_match_rate']:.1%}** |",
+        f"| **受控词表反向VLM一致率** | **{summary['overall_tag_consistency']:.1%}** ({summary['total_matched_dims']}/{summary['total_checked_dims']}) |",
+        f"| **单张平均生图耗时** | **{summary['avg_gen_latency_s']:.2f} s** |",
+        f"| **总估算成本（人民币）** | **¥{summary['total_cost_cny']:.2f}**（均摊 ¥{summary['avg_cost_cny']:.2f}/张） |",
         "",
-        "## 浜屻€侀€愮敤渚嬪疄娴嬫槑缁?,
+        "## 二、逐用例实测明细",
         "",
-        "| 鐢ㄤ緥 ID | 鍝佺被/椋庢牸 | 鐢熷浘鑰楁椂 | 鐧藉簳 | 鏃犳ā鐗?| 澶氳瑙?| 椋庢牸涓€鑷?| 鍙嶅悜璇嶈〃鍛戒腑 | 鍋忓樊缁村害 |",
+        "| 用例 ID | 品类/风格 | 生图耗时 | 白底 | 无模特 | 多视角 | 风格一致 | 反向词表命中 | 偏差维度 |",
         "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
     ]
     for r in rows:
-        yn = lambda b: "鉁? if b else "鉂?
-        cat_zh = "濂抽瀷" if r["category_root"] == "women_shoes" else "濂宠"
+        yn = lambda b: "✅" if b else "❌"
+        cat_zh = "女鞋" if r["category_root"] == "women_shoes" else "女装"
         diff = ", ".join(
-            f"{k}:{v['expected']}鈫抺v['actual']}" for k, v in r["mismatched_dims"].items()
-        ) or "瀹屽叏涓€鑷?
+            f"{k}:{v['expected']}→{v['actual']}" for k, v in r["mismatched_dims"].items()
+        ) or "完全一致"
         lines.append(
             f"| `{r['case_id']}` | {cat_zh}/{r['render_style']} | "
             f"{r['generation_latency_ms'] / 1000:.1f}s | {yn(r['is_pure_white_bg'])} | "
@@ -297,7 +300,7 @@ def _render_markdown_report(summary: dict[str, Any], rows: list[dict[str, Any]])
 
 async def main() -> None:
     with RwSessionLocal() as db:
-        # 娓呯悊鍘嗗彶鍚屽墠缂€娴嬭瘯璁板綍淇濊瘉骞傜瓑
+        # 清理历史同前缀测试记录保证幂等
         db.execute(delete(DesignMockupAsset).where(DesignMockupAsset.brief_id.like("eval_phase2_%")))
         db.commit()
         trees = {
